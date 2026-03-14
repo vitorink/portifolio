@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  portfolio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: portfolio
+    restart: always
+    ports:
+      - "3003:80"
+    networks:
+      - portfolio-network
+
+networks:
+  portfolio-network:
+    driver: bridge
